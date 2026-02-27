@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "XWordsExplain",
+  "description": "划词后用 AI 解释网络新词并支持语音朗读。",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options.html",
+  "commands": {
+    "explain-selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "解释当前选中的文本"
+    }
+  },
+  "action": {
+    "default_title": "XWordsExplain"
+  }
+}
